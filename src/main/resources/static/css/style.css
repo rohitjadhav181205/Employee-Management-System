@@ -1,0 +1,4 @@
+body { background: #f5f7fb; }
+.navbar { box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.card { border: 0; }
+.table th, .table td { vertical-align: middle; }
