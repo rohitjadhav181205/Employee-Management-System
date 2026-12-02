@@ -1,4 +1,87 @@
-body { background: #f5f7fb; }
-.navbar { box-shadow: 0 2px 8px rgba(0,0,0,.08); }
-.card { border: 0; }
-.table th, .table td { vertical-align: middle; }
+
+body {
+    background-color: #f4f6fa;
+    font-size: 16px;
+}
+
+.navbar {
+    background-color: #0d6efd;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-brand {
+    color: white !important;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.main-container {
+    max-width: 1650px;
+    margin: 30px auto;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+}
+
+.card-header {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    font-size: 18px;
+    padding: 15px 20px;
+}
+
+.card-body {
+    padding: 25px 20px;
+}
+
+.form-label {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.form-control,
+.form-select {
+    min-height: 46px;
+    font-size: 17px;
+}
+
+.btn {
+    font-size: 16px;
+}
+
+.table th,
+.table td {
+    vertical-align: middle;
+    text-align: center;
+}
+
+.table th {
+    white-space: nowrap;
+}
+
+#message {
+    font-size: 17px;
+}
+
+.section-title {
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    .main-container {
+        margin: 15px auto;
+    }
+
+    .card-body {
+        padding: 18px 12px;
+    }
+
+    .navbar-brand {
+        font-size: 20px;
+    }
+}

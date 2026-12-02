@@ -4,7 +4,12 @@ package com.example.employee.entity;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -35,15 +40,16 @@ public class Employee {
     private Integer experience;
 
     @NotBlank(message = "Gender is required")
-    @Column(name = "Gender", nullable = false, length = 10)
+    @Column(name = "Gender", nullable = false)
     private String gender;
 
     @NotNull(message = "Basic salary is required")
-    @DecimalMin(value = "0.01", message = "Basic salary must be greater than zero")
-    @Column(name = "Bsalary", nullable = false, precision = 10, scale = 2)
+    @DecimalMin(value = "0.01", message = "Salary must be greater than zero")
+    @Column(name = "Bsalary", nullable = false, precision = 12, scale = 2)
     private BigDecimal bsalary;
 
-    public Employee() {}
+    public Employee() {
+    }
 
     public Integer getEmpNo() {
         return empNo;
