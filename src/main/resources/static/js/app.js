@@ -1,92 +1,131 @@
 
 const API = "/api/v1/employees";
 
-const form = document.getElementById("employeeForm");
-const table = document.getElementById("employeeTable");
-const messageBox = document.getElementById("message");
+const employeeForm = document.getElementById("employeeForm");
+const empNameInput = document.getElementById("empName");
+const employeeTableBody = document.getElementById("employeeTableBody");
 
-// Display messages on the page (used for search results)
-function showMessage(message, type = "success") {
-    messageBox.innerHTML = "";
+let editingEmployeeId = null;
 
-    const alertBox = document.createElement("div");
-    alertBox.className = `alert alert-${type}`;
-    alertBox.textContent = message;
+// --------------------------------------------------
+// 1. EMPLOYEE NAME VALIDATION USING addEventListener()
+// --------------------------------------------------
 
-    messageBox.appendChild(alertBox);
-}
+// Block invalid characters immediately while typing.
+empNameInput.addEventListener("beforeinput", function (event) {
 
-// Read error messages returned by the backend
-async function getErrorMessage(response) {
-    const text = await response.text();
-
-    if (!text) {
-        return "Something went wrong. Please try again.";
+    if (event.data && /[^a-zA-Z ]/.test(event.data)) {
+        event.preventDefault();
     }
 
-    try {
-        const data = JSON.parse(text);
+});
 
-        return data.message ||
-               data.detail ||
-               data.error ||
-               "Request failed.";
-    } catch {
-        return text;
+// Prevent invalid pasted text.
+empNameInput.addEventListener("paste", function (event) {
+
+    const pastedText = event.clipboardData.getData("text");
+
+    if (/[^a-zA-Z ]/.test(pastedText)) {
+        event.preventDefault();
+        showMessage(
+            "Only uppercase and lowercase English letters are allowed in Employee Name.",
+            "danger"
+        );
     }
+
+});
+
+// Extra protection for autofill and other input methods.
+empNameInput.addEventListener("input", function () {
+
+    const cleanedValue = this.value.replace(/[^a-zA-Z ]/g, "");
+
+    if (this.value !== cleanedValue) {
+        this.value = cleanedValue;
+    }
+
+});
+
+// --------------------------------------------------
+// 2. DISPLAY MESSAGE
+// --------------------------------------------------
+
+function showMessage(message, type) {
+
+    const messageBox = document.getElementById("message");
+
+    messageBox.textContent = message;
+    messageBox.className = "alert alert-" + type;
+    messageBox.classList.remove("d-none");
+
+    setTimeout(function () {
+        messageBox.classList.add("d-none");
+    }, 3500);
+
 }
 
-// Clear employee form
-function clearForm() {
-    form.reset();
+// --------------------------------------------------
+// 3. GET SELECTED GENDER
+// --------------------------------------------------
 
-    document.getElementById("empNo").value = "";
+function getSelectedGender() {
 
-    document.getElementById("formHeading").textContent =
-        "Add New Employee";
+    const selectedGender = document.querySelector(
+        'input[name="gender"]:checked'
+    );
 
-    document.getElementById("saveButton").textContent =
-        "Save Employee";
+    return selectedGender ? selectedGender.value : "";
 
-    document.getElementById("cancelEdit").style.display =
-        "none";
 }
 
-// Load all employees
+// --------------------------------------------------
+// 4. LOAD ALL EMPLOYEES
+// --------------------------------------------------
+
 async function loadEmployees() {
+
     try {
+
         const response = await fetch(API);
 
         if (!response.ok) {
-            throw new Error(await getErrorMessage(response));
+            throw new Error("Unable to load employees.");
         }
 
         const employees = await response.json();
 
-        renderEmployees(employees);
+        displayEmployees(employees);
 
     } catch (error) {
-        table.innerHTML =
-            '<tr><td colspan="7">Error loading employees</td></tr>';
+
+        employeeTableBody.innerHTML =
+            `<tr><td colspan="7">Error loading employees.</td></tr>`;
 
         showMessage(error.message, "danger");
+
     }
+
 }
 
-// Display employees in the table
-function renderEmployees(employees) {
-    table.innerHTML = "";
+// --------------------------------------------------
+// 5. DISPLAY EMPLOYEES IN TABLE
+// --------------------------------------------------
 
-    document.getElementById("employeeCount").textContent =
-        employees.length;
+function displayEmployees(employees) {
 
-    if (employees.length === 0) {
-        table.innerHTML =
-            '<tr><td colspan="7">No employees found</td></tr>';
+    employeeTableBody.innerHTML = "";
+
+    if (!employees || employees.length === 0) {
+
+        employeeTableBody.innerHTML =
+            `<tr><td colspan="7">No employees found.</td></tr>`;
+
         return;
+
     }
 
-    employees.forEach(employee => {
+    employees.forEach(function (employee) {
+
         const row = document.createElement("tr");
 
         const values = [
@@ -95,23 +134,24 @@ function renderEmployees(employees) {
             employee.doj,
             employee.experience + " Years",
             employee.gender,
-            Number(employee.bsalary).toFixed(2)
+            employee.bsalary
         ];
 
-        values.forEach(value => {
+        values.forEach(function (value) {
+
             const cell = document.createElement("td");
             cell.textContent = value ?? "";
             row.appendChild(cell);
+
         });
 
-        // Edit and Delete buttons
         const actionCell = document.createElement("td");
 
         const editButton = document.createElement("button");
         editButton.textContent = "Edit";
         editButton.className = "btn btn-warning btn-sm me-2";
 
-        editButton.addEventListener("click", () => {
+        editButton.addEventListener("click", function () {
             editEmployee(employee.empNo);
         });
 
@@ -119,7 +159,7 @@ function renderEmployees(employees) {
         deleteButton.textContent = "Delete";
         deleteButton.className = "btn btn-danger btn-sm";
 
-        deleteButton.addEventListener("click", () => {
+        deleteButton.addEventListener("click", function () {
             deleteEmployee(employee.empNo);
         });
 
@@ -127,54 +167,92 @@ function renderEmployees(employees) {
         actionCell.appendChild(deleteButton);
 
         row.appendChild(actionCell);
-        table.appendChild(row);
+
+        employeeTableBody.appendChild(row);
+
     });
+
 }
 
-// Add or update employee
-form.addEventListener("submit", async function(event) {
+// --------------------------------------------------
+// 6. ADD OR UPDATE EMPLOYEE
+// --------------------------------------------------
+
+employeeForm.addEventListener("submit", async function (event) {
+
     event.preventDefault();
 
-    const empNo = document.getElementById("empNo").value;
+    const empName = empNameInput.value.trim();
+    const doj = document.getElementById("doj").value;
+    const experience = document.getElementById("experience").value;
+    const bsalary = document.getElementById("bsalary").value;
+    const gender = getSelectedGender();
 
-    const experienceValue =
-        document.getElementById("experience").value;
+    // Validate employee name.
+    if (!/^[a-zA-Z]+(?:[ ]+[a-zA-Z]+)*$/.test(empName)) {
 
-    const experience = Number(experienceValue);
+        showMessage(
+            "Employee Name must contain only English letters and spaces.",
+            "danger"
+        );
 
-    // Validate experience
-    if (
-        experienceValue.trim() === "" ||
-        !Number.isInteger(experience) ||
-        experience < 0
-    ) {
-        alert("Please enter valid experience in whole years.");
+        empNameInput.focus();
         return;
+
     }
 
-    // Employee data
+    // Validate gender.
+    if (!gender) {
+
+        showMessage("Please select Gender.", "danger");
+        return;
+
+    }
+
+    // Validate experience.
+    if (experience === "" || Number(experience) < 0 ||
+        !Number.isInteger(Number(experience))) {
+
+        showMessage("Enter a valid experience in whole years.", "danger");
+        return;
+
+    }
+
+    // Validate salary.
+    if (bsalary === "" || Number(bsalary) <= 0) {
+
+        showMessage("Enter a valid basic salary.", "danger");
+        return;
+
+    }
+
+    // Employee object.
     const employee = {
-        empName: document.getElementById("empName").value.trim(),
-        doj: document.getElementById("doj").value,
-        experience: experience,
-        gender: document.getElementById("gender").value,
-        bsalary: Number(document.getElementById("bsalary").value)
+        empName: empName,
+        doj: doj,
+        experience: Number(experience),
+        gender: gender,
+        bsalary: Number(bsalary)
     };
 
     try {
+
         let response;
 
-        if (empNo) {
-            // Update employee
-            response = await fetch(`${API}/${empNo}`, {
+        if (editingEmployeeId !== null) {
+
+            // UPDATE EMPLOYEE
+            response = await fetch(API + "/" + editingEmployeeId, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify(employee)
             });
+
         } else {
-            // Add employee
+
+            // ADD EMPLOYEE
             response = await fetch(API, {
                 method: "POST",
                 headers: {
@@ -182,183 +260,276 @@ form.addEventListener("submit", async function(event) {
                 },
                 body: JSON.stringify(employee)
             });
+
         }
 
         if (!response.ok) {
-            throw new Error(await getErrorMessage(response));
+
+            const errorText = await response.text();
+            throw new Error(errorText || "Operation failed.");
+
         }
 
-        // Success popup
-        if (empNo) {
-            alert("Employee updated successfully!");
+        if (editingEmployeeId !== null) {
+
+            showMessage("Employee updated successfully!", "success");
+
         } else {
-            alert("Employee added successfully!");
+
+            showMessage("Employee added successfully!", "success");
+
         }
 
         clearForm();
-
-        await loadEmployees();
+        loadEmployees();
 
     } catch (error) {
-        alert("Error: " + error.message);
+
+        showMessage(error.message, "danger");
+
     }
+
 });
 
-// Edit employee
+// --------------------------------------------------
+// 7. EDIT EMPLOYEE
+// --------------------------------------------------
+
 async function editEmployee(empNo) {
+
     try {
-        const response = await fetch(`${API}/${empNo}`);
+
+        const response = await fetch(API + "/" + empNo);
 
         if (!response.ok) {
-            throw new Error(await getErrorMessage(response));
+            throw new Error("Employee not found.");
         }
 
         const employee = await response.json();
 
-        document.getElementById("empNo").value =
-            employee.empNo;
+        editingEmployeeId = empNo;
 
-        document.getElementById("empName").value =
-            employee.empName;
+        document.getElementById("empNo").value = employee.empNo;
+        document.getElementById("empName").value = employee.empName;
+        document.getElementById("doj").value = employee.doj;
+        document.getElementById("experience").value = employee.experience;
+        document.getElementById("bsalary").value = employee.bsalary;
 
-        document.getElementById("doj").value =
-            employee.doj;
+        // Select the employee's existing gender radio button.
+        const genderRadio = document.querySelector(
+            `input[name="gender"][value="${employee.gender}"]`
+        );
 
-        document.getElementById("experience").value =
-            employee.experience ?? "";
+        if (genderRadio) {
+            genderRadio.checked = true;
+        }
 
-        document.getElementById("gender").value =
-            employee.gender;
-
-        document.getElementById("bsalary").value =
-            employee.bsalary;
-
-        document.getElementById("formHeading").textContent =
-            "Edit Employee #" + employee.empNo;
-
-        document.getElementById("saveButton").textContent =
+        document.getElementById("formTitle").textContent =
             "Update Employee";
 
-        document.getElementById("cancelEdit").style.display =
-            "inline-block";
+        document.getElementById("submitBtn").textContent =
+            "Update Employee";
 
-        window.scrollTo({
-            top: 0,
+        document.getElementById("employeeForm").scrollIntoView({
             behavior: "smooth"
         });
 
     } catch (error) {
-        alert("Error: " + error.message);
+
+        showMessage(error.message, "danger");
+
     }
+
 }
 
-// Delete employee
-async function deleteEmployee(empNo) {
-    const confirmation = confirm(
-        "Are you sure you want to delete this employee?"
-    );
+// --------------------------------------------------
+// 8. DELETE EMPLOYEE
+// --------------------------------------------------
 
-    if (!confirmation) {
+async function deleteEmployee(empNo) {
+
+    if (!confirm("Are you sure you want to delete this employee?")) {
         return;
     }
 
     try {
-        const response = await fetch(`${API}/${empNo}`, {
+
+        const response = await fetch(API + "/" + empNo, {
             method: "DELETE"
         });
 
         if (!response.ok) {
-            throw new Error(await getErrorMessage(response));
+            throw new Error("Unable to delete employee.");
         }
 
-        alert("Employee deleted successfully!");
+        showMessage("Employee deleted successfully!", "success");
 
-        await loadEmployees();
+        loadEmployees();
 
     } catch (error) {
-        alert("Error: " + error.message);
-    }
-}
 
-// Search by employee name prefix
-async function searchByPrefix() {
-    const letter =
-        document.getElementById("prefix").value.trim();
+        showMessage(error.message, "danger");
 
-    if (!letter) {
-        alert("Please enter a name prefix.");
-        return;
     }
 
-    await searchEmployees(
-        `${API}/reports/prefix?letter=${encodeURIComponent(letter)}`
-    );
 }
 
-// Search by minimum experience
-async function searchByExperience() {
-    const yearsValue =
-        document.getElementById("years").value;
+// --------------------------------------------------
+// 9. SEARCH BY NAME PREFIX
+// --------------------------------------------------
 
-    const years = Number(yearsValue);
+document.getElementById("prefixBtn").addEventListener(
+    "click",
+    async function () {
 
-    if (
-        yearsValue.trim() === "" ||
-        !Number.isInteger(years) ||
-        years < 0
-    ) {
-        alert("Please enter valid experience years.");
-        return;
-    }
+        const letter = document.getElementById("prefixLetter").value.trim();
 
-    await searchEmployees(
-        `${API}/reports/experience?years=${years}`
-    );
-}
+        if (!/^[a-zA-Z]$/.test(letter)) {
 
-// Search by minimum salary
-async function searchBySalary() {
-    const salaryValue =
-        document.getElementById("minSalary").value;
+            showMessage("Enter one valid English letter.", "danger");
+            return;
 
-    const salary = Number(salaryValue);
-
-    if (
-        salaryValue.trim() === "" ||
-        !Number.isFinite(salary) ||
-        salary < 0
-    ) {
-        alert("Please enter a valid minimum salary.");
-        return;
-    }
-
-    await searchEmployees(
-        `${API}/reports/salary?minSalary=${salary}`
-    );
-}
-
-// Common search function
-async function searchEmployees(url) {
-    try {
-        const response = await fetch(url);
-
-        if (!response.ok) {
-            throw new Error(await getErrorMessage(response));
         }
 
-        const employees = await response.json();
+        try {
 
-        renderEmployees(employees);
+            const response = await fetch(
+                API + "/reports/prefix?letter=" + encodeURIComponent(letter)
+            );
 
-        showMessage(
-            employees.length + " employee(s) found.",
-            "info"
-        );
+            if (!response.ok) {
+                throw new Error("Prefix search failed.");
+            }
 
-    } catch (error) {
-        alert("Search Error: " + error.message);
+            const employees = await response.json();
+            displayEmployees(employees);
+
+        } catch (error) {
+
+            showMessage(error.message, "danger");
+
+        }
+
     }
+);
+
+// --------------------------------------------------
+// 10. SEARCH BY MINIMUM EXPERIENCE
+// --------------------------------------------------
+
+document.getElementById("experienceBtn").addEventListener(
+    "click",
+    async function () {
+
+        const years = document.getElementById("minExperience").value;
+
+        if (years === "" || Number(years) < 0 ||
+            !Number.isInteger(Number(years))) {
+
+            showMessage("Enter valid experience in years.", "danger");
+            return;
+
+        }
+
+        try {
+
+            const response = await fetch(
+                API + "/reports/experience?years=" + encodeURIComponent(years)
+            );
+
+            if (!response.ok) {
+                throw new Error("Experience search failed.");
+            }
+
+            const employees = await response.json();
+            displayEmployees(employees);
+
+        } catch (error) {
+
+            showMessage(error.message, "danger");
+
+        }
+
+    }
+);
+
+// --------------------------------------------------
+// 11. SEARCH BY MINIMUM SALARY
+// --------------------------------------------------
+
+document.getElementById("salaryBtn").addEventListener(
+    "click",
+    async function () {
+
+        const minSalary = document.getElementById("minSalary").value;
+
+        if (minSalary === "" || Number(minSalary) <= 0) {
+
+            showMessage("Enter a valid minimum salary.", "danger");
+            return;
+
+        }
+
+        try {
+
+            const response = await fetch(
+                API + "/reports/salary?minSalary=" +
+                encodeURIComponent(minSalary)
+            );
+
+            if (!response.ok) {
+                throw new Error("Salary search failed.");
+            }
+
+            const employees = await response.json();
+            displayEmployees(employees);
+
+        } catch (error) {
+
+            showMessage(error.message, "danger");
+
+        }
+
+    }
+);
+
+// --------------------------------------------------
+// 12. SHOW ALL EMPLOYEES
+// --------------------------------------------------
+
+document.getElementById("showAllBtn").addEventListener(
+    "click",
+    loadEmployees
+);
+
+// --------------------------------------------------
+// 13. CLEAR FORM
+// --------------------------------------------------
+
+function clearForm() {
+
+    employeeForm.reset();
+
+    editingEmployeeId = null;
+
+    document.getElementById("empNo").value = "";
+
+    document.getElementById("formTitle").textContent =
+        "Add New Employee";
+
+    document.getElementById("submitBtn").textContent =
+        "Add Employee";
+
 }
 
-// Load employees when the page opens
+// Clear button.
+document.getElementById("resetBtn").addEventListener(
+    "click",
+    clearForm
+);
+
+// --------------------------------------------------
+// 14. LOAD EMPLOYEES WHEN PAGE OPENS
+// --------------------------------------------------
+
 document.addEventListener("DOMContentLoaded", loadEmployees);

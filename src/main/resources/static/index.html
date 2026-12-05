@@ -11,212 +11,281 @@
 
     <link rel="stylesheet" href="/css/style.css">
 </head>
+
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-dark">
+<nav class="navbar navbar-dark bg-primary">
     <div class="container-fluid">
-        <a class="navbar-brand" href="/">Employee Management System</a>
+        <span class="navbar-brand mb-0 h1">
+            Employee Management System
+        </span>
     </div>
 </nav>
 
 <div class="container-fluid main-container">
 
-    <div id="message" class="mb-3" aria-live="polite"></div>
+    <h2 class="text-center mt-4 mb-4">
+        Employee Management Dashboard
+    </h2>
+
+    <div id="message" class="alert d-none" role="alert"></div>
 
     <!-- Employee Form -->
-    <div class="card">
-        <div class="card-header">
-            <span id="formHeading">Add New Employee</span>
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 id="formTitle" class="mb-0">Add New Employee</h5>
         </div>
 
         <div class="card-body">
+
             <form id="employeeForm">
+
                 <input type="hidden" id="empNo">
 
-                <div class="row g-3">
+                <div class="row">
 
-                    <div class="col-md-6">
-                        <label for="empName" class="form-label">Employee Name</label>
+                    <!-- Employee Name -->
+                    <div class="col-md-6 mb-3">
+                        <label for="empName" class="form-label">
+                            Employee Name
+                        </label>
+
                         <input type="text"
                                class="form-control"
                                id="empName"
-                               maxlength="100"
-                               placeholder="Enter employee name"
+                               placeholder="Enter Employee Name"
+                               maxlength="60"
+                               autocomplete="off"
                                required>
+
+                        <small class="text-muted">
+                            Only English letters and spaces are allowed.
+                        </small>
                     </div>
 
-                    <div class="col-md-6">
-                        <label for="doj" class="form-label">Date of Joining</label>
+                    <!-- Date of Joining -->
+                    <div class="col-md-6 mb-3">
+                        <label for="doj" class="form-label">
+                            Date of Joining
+                        </label>
+
                         <input type="date"
                                class="form-control"
                                id="doj"
                                required>
                     </div>
 
-                    <div class="col-md-6">
+                    <!-- Experience -->
+                    <div class="col-md-6 mb-3">
                         <label for="experience" class="form-label">
                             Experience (Years)
                         </label>
+
                         <input type="number"
                                class="form-control"
                                id="experience"
                                min="0"
                                step="1"
-                               placeholder="Enter experience in years"
+                               placeholder="Enter Experience"
                                required>
                     </div>
 
-                    <div class="col-md-6">
-                        <label for="gender" class="form-label">Gender</label>
-                        <select class="form-select" id="gender" required>
-                            <option value="">Select Gender</option>
-                            <option value="Male">Male</option>
-                            <option value="Female">Female</option>
-                            <option value="Other">Other</option>
-                        </select>
-                    </div>
+                    <!-- Basic Salary -->
+                    <div class="col-md-6 mb-3">
+                        <label for="bsalary" class="form-label">
+                            Basic Salary
+                        </label>
 
-                    <div class="col-md-6">
-                        <label for="bsalary" class="form-label">Basic Salary</label>
                         <input type="number"
                                class="form-control"
                                id="bsalary"
                                min="0.01"
                                step="0.01"
-                               placeholder="Enter basic salary"
+                               placeholder="Enter Basic Salary"
                                required>
+                    </div>
+
+                    <!-- Gender Radio Buttons -->
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label d-block">
+                            Gender
+                        </label>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input"
+                                   type="radio"
+                                   name="gender"
+                                   id="male"
+                                   value="Male"
+                                   required>
+
+                            <label class="form-check-label"
+                                   for="male">
+                                Male
+                            </label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input"
+                                   type="radio"
+                                   name="gender"
+                                   id="female"
+                                   value="Female">
+
+                            <label class="form-check-label"
+                                   for="female">
+                                Female
+                            </label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input"
+                                   type="radio"
+                                   name="gender"
+                                   id="other"
+                                   value="Other">
+
+                            <label class="form-check-label"
+                                   for="other">
+                                Other
+                            </label>
+                        </div>
+
                     </div>
 
                 </div>
 
-                <div class="mt-4">
-                    <button type="submit" class="btn btn-primary btn-lg" id="saveButton">
-                        Save Employee
-                    </button>
+                <button type="submit"
+                        class="btn btn-success"
+                        id="submitBtn">
+                    Add Employee
+                </button>
 
-                    <button type="button"
-                            class="btn btn-outline-secondary btn-lg"
-                            onclick="clearForm()">
-                        Clear
-                    </button>
+                <button type="button"
+                        class="btn btn-secondary"
+                        id="resetBtn">
+                    Clear
+                </button>
 
-                    <button type="button"
-                            class="btn btn-secondary btn-lg"
-                            id="cancelEdit"
-                            onclick="clearForm()"
-                            hidden>
-                        Cancel Edit
-                    </button>
-                </div>
             </form>
         </div>
     </div>
 
-    <!-- Employee Count -->
-    <div class="card">
-        <div class="card-body">
-            <h5 class="mb-0">
-                Total Employees:
-                <span id="employeeCount" class="text-primary">0</span>
-            </h5>
+    <!-- Employee Search and Reports -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Employee Reports and Search</h5>
         </div>
-    </div>
-
-    <!-- Search and Reports -->
-    <div class="card">
-        <div class="card-header">Employee Search and Reports</div>
 
         <div class="card-body">
-            <div class="row g-3">
 
-                <div class="col-md-4">
-                    <label for="prefix" class="form-label">
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+                    <label for="prefixLetter" class="form-label">
                         Search by Name Prefix
                     </label>
-                    <input type="text"
-                           id="prefix"
-                           class="form-control"
-                           placeholder="Enter first letter">
 
-                    <button type="button"
-                            class="btn btn-primary mt-2"
-                            onclick="searchByPrefix()">
-                        Search
-                    </button>
+                    <div class="input-group">
+                        <input type="text"
+                               id="prefixLetter"
+                               class="form-control"
+                               placeholder="Enter first letter"
+                               maxlength="1">
+
+                        <button class="btn btn-primary"
+                                id="prefixBtn">
+                            Search
+                        </button>
+                    </div>
                 </div>
 
-                <div class="col-md-4">
-                    <label for="years" class="form-label">
-                        Minimum Experience (Years)
+                <div class="col-md-4 mb-3">
+                    <label for="minExperience" class="form-label">
+                        Minimum Experience
                     </label>
-                    <input type="number"
-                           id="years"
-                           class="form-control"
-                           min="0"
-                           step="1"
-                           placeholder="Enter years">
 
-                    <button type="button"
-                            class="btn btn-primary mt-2"
-                            onclick="searchByExperience()">
-                        Search
-                    </button>
+                    <div class="input-group">
+                        <input type="number"
+                               id="minExperience"
+                               class="form-control"
+                               min="0"
+                               placeholder="Enter years">
+
+                        <button class="btn btn-primary"
+                                id="experienceBtn">
+                            Search
+                        </button>
+                    </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-4 mb-3">
                     <label for="minSalary" class="form-label">
                         Minimum Salary
                     </label>
-                    <input type="number"
-                           id="minSalary"
-                           class="form-control"
-                           min="0"
-                           step="0.01"
-                           placeholder="Enter minimum salary">
 
-                    <button type="button"
-                            class="btn btn-primary mt-2"
-                            onclick="searchBySalary()">
-                        Search
-                    </button>
+                    <div class="input-group">
+                        <input type="number"
+                               id="minSalary"
+                               class="form-control"
+                               min="0"
+                               step="0.01"
+                               placeholder="Enter salary">
+
+                        <button class="btn btn-primary"
+                                id="salaryBtn">
+                            Search
+                        </button>
+                    </div>
                 </div>
 
             </div>
 
-            <button type="button"
-                    class="btn btn-success mt-4"
-                    onclick="loadEmployees()">
+            <button class="btn btn-dark" id="showAllBtn">
                 Show All Employees
             </button>
+
         </div>
     </div>
 
     <!-- Employee Table -->
-    <div class="card">
-        <div class="card-header">Employee Details</div>
+    <div class="card shadow-sm mb-5">
+
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Employee Details</h5>
+        </div>
 
         <div class="card-body">
+
             <div class="table-responsive">
-                <table class="table table-bordered table-striped table-hover">
-                    <thead class="table-primary">
+
+                <table class="table table-bordered table-striped
+                              table-hover text-center">
+
+                    <thead class="table-dark">
                         <tr>
                             <th>Employee ID</th>
-                            <th>Employee Name</th>
+                            <th>Name</th>
                             <th>Date of Joining</th>
-                            <th>Experience (Years)</th>
+                            <th>Experience</th>
                             <th>Gender</th>
                             <th>Basic Salary</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
 
-                    <tbody id="employeeTable">
+                    <tbody id="employeeTableBody">
                         <tr>
                             <td colspan="7">Loading employees...</td>
                         </tr>
                     </tbody>
+
                 </table>
+
             </div>
+
         </div>
     </div>
 
