@@ -16,21 +16,17 @@
 
 <nav class="navbar navbar-dark bg-primary">
     <div class="container-fluid">
-        <span class="navbar-brand mb-0 h1">
-            Employee Management System
-        </span>
+        <span class="navbar-brand">Employee Management System</span>
     </div>
 </nav>
 
 <div class="container-fluid main-container">
 
-    <h2 class="text-center mt-4 mb-4">
-        Employee Management Dashboard
-    </h2>
+    <h2 class="text-center my-4">Employee Management Dashboard</h2>
 
     <div id="message" class="alert d-none" role="alert"></div>
 
-    <!-- Employee Form -->
+    <!-- ADD / UPDATE EMPLOYEE FORM -->
     <div class="card shadow-sm mb-4">
         <div class="card-header bg-primary text-white">
             <h5 id="formTitle" class="mb-0">Add New Employee</h5>
@@ -44,7 +40,6 @@
 
                 <div class="row">
 
-                    <!-- Employee Name -->
                     <div class="col-md-6 mb-3">
                         <label for="empName" class="form-label">
                             Employee Name
@@ -53,8 +48,8 @@
                         <input type="text"
                                class="form-control"
                                id="empName"
-                               placeholder="Enter Employee Name"
                                maxlength="60"
+                               placeholder="Enter Employee Name"
                                autocomplete="off"
                                required>
 
@@ -63,7 +58,6 @@
                         </small>
                     </div>
 
-                    <!-- Date of Joining -->
                     <div class="col-md-6 mb-3">
                         <label for="doj" class="form-label">
                             Date of Joining
@@ -75,7 +69,6 @@
                                required>
                     </div>
 
-                    <!-- Experience -->
                     <div class="col-md-6 mb-3">
                         <label for="experience" class="form-label">
                             Experience (Years)
@@ -90,7 +83,6 @@
                                required>
                     </div>
 
-                    <!-- Basic Salary -->
                     <div class="col-md-6 mb-3">
                         <label for="bsalary" class="form-label">
                             Basic Salary
@@ -105,9 +97,8 @@
                                required>
                     </div>
 
-                    <!-- Gender Radio Buttons -->
+                    <!-- GENDER RADIO BUTTONS -->
                     <div class="col-md-6 mb-3">
-
                         <label class="form-label d-block">
                             Gender
                         </label>
@@ -120,8 +111,7 @@
                                    value="Male"
                                    required>
 
-                            <label class="form-check-label"
-                                   for="male">
+                            <label class="form-check-label" for="male">
                                 Male
                             </label>
                         </div>
@@ -133,8 +123,7 @@
                                    id="female"
                                    value="Female">
 
-                            <label class="form-check-label"
-                                   for="female">
+                            <label class="form-check-label" for="female">
                                 Female
                             </label>
                         </div>
@@ -146,25 +135,19 @@
                                    id="other"
                                    value="Other">
 
-                            <label class="form-check-label"
-                                   for="other">
+                            <label class="form-check-label" for="other">
                                 Other
                             </label>
                         </div>
-
                     </div>
 
                 </div>
 
-                <button type="submit"
-                        class="btn btn-success"
-                        id="submitBtn">
+                <button type="submit" class="btn btn-success" id="submitBtn">
                     Add Employee
                 </button>
 
-                <button type="button"
-                        class="btn btn-secondary"
-                        id="resetBtn">
+                <button type="button" class="btn btn-secondary" id="resetBtn">
                     Clear
                 </button>
 
@@ -172,15 +155,13 @@
         </div>
     </div>
 
-    <!-- Employee Search and Reports -->
+    <!-- SEARCH AND REPORTS -->
     <div class="card shadow-sm mb-4">
-
         <div class="card-header bg-dark text-white">
             <h5 class="mb-0">Employee Reports and Search</h5>
         </div>
 
         <div class="card-body">
-
             <div class="row">
 
                 <div class="col-md-4 mb-3">
@@ -192,13 +173,11 @@
                         <input type="text"
                                id="prefixLetter"
                                class="form-control"
-                               placeholder="Enter first letter"
-                               maxlength="1">
+                               maxlength="1"
+                               placeholder="Enter first letter">
 
-                        <button class="btn btn-primary"
-                                id="prefixBtn">
-                            Search
-                        </button>
+                        <button type="button" class="btn btn-primary"
+                                id="prefixBtn">Search</button>
                     </div>
                 </div>
 
@@ -214,10 +193,8 @@
                                min="0"
                                placeholder="Enter years">
 
-                        <button class="btn btn-primary"
-                                id="experienceBtn">
-                            Search
-                        </button>
+                        <button type="button" class="btn btn-primary"
+                                id="experienceBtn">Search</button>
                     </div>
                 </div>
 
@@ -230,35 +207,30 @@
                         <input type="number"
                                id="minSalary"
                                class="form-control"
-                               min="0"
+                               min="0.01"
                                step="0.01"
                                placeholder="Enter salary">
 
-                        <button class="btn btn-primary"
-                                id="salaryBtn">
-                            Search
-                        </button>
+                        <button type="button" class="btn btn-primary"
+                                id="salaryBtn">Search</button>
                     </div>
                 </div>
 
             </div>
 
-            <button class="btn btn-dark" id="showAllBtn">
+            <button type="button" class="btn btn-dark" id="showAllBtn">
                 Show All Employees
             </button>
-
         </div>
     </div>
 
-    <!-- Employee Table -->
+    <!-- EMPLOYEE TABLE -->
     <div class="card shadow-sm mb-5">
-
         <div class="card-header bg-primary text-white">
             <h5 class="mb-0">Employee Details</h5>
         </div>
 
         <div class="card-body">
-
             <div class="table-responsive">
 
                 <table class="table table-bordered table-striped
@@ -283,9 +255,7 @@
                     </tbody>
 
                 </table>
-
             </div>
-
         </div>
     </div>
 
