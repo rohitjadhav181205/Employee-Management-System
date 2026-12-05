@@ -7,68 +7,26 @@ const employeeTableBody = document.getElementById("employeeTableBody");
 
 let editingEmployeeId = null;
 
-// ==================================================
-// 1. EMPLOYEE NAME VALIDATION USING addEventListener()
-// ==================================================
+// ==========================================
+// 1. EMPLOYEE NAME VALIDATION
+// ==========================================
 
-// Block numbers and special characters while typing.
-empNameInput.addEventListener("keydown", function (event) {
-
-    // Allow navigation, editing and keyboard shortcuts.
-    const allowedKeys = [
-        "Backspace", "Delete", "Tab",
-        "ArrowLeft", "ArrowRight",
-        "ArrowUp", "ArrowDown",
-        "Home", "End", "Enter"
-    ];
-
-    if (allowedKeys.includes(event.key) ||
-        event.ctrlKey || event.metaKey) {
-        return;
-    }
-
-    // Allow only A-Z, a-z and space.
-    if (event.key.length === 1 && !/^[a-zA-Z ]$/.test(event.key)) {
-        event.preventDefault();
-    }
-
-});
-
-// Block pasted numbers and special characters.
-empNameInput.addEventListener("paste", function (event) {
-
-    const pastedText = event.clipboardData.getData("text");
-
-    if (/[^a-zA-Z ]/.test(pastedText)) {
-        event.preventDefault();
-
-        showMessage(
-            "Numbers and special characters are not allowed in Employee Name.",
-            "danger"
-        );
-    }
-
-});
-
-// Extra protection for mobile keyboards and other input methods.
+// Remove numbers and special characters immediately.
+// This also handles pasted text and mobile keyboard input.
 empNameInput.addEventListener("input", function () {
-
-    const originalValue = this.value;
-
-    const cleanedValue = originalValue.replace(/[^a-zA-Z ]/g, "");
-
-    if (originalValue !== cleanedValue) {
-        this.value = cleanedValue;
-    }
-
+    this.value = this.value.replace(/[^a-zA-Z ]/g, "");
 });
 
-// ==================================================
+// Validate the complete name before submission.
+function isValidEmployeeName(name) {
+    return /^[a-zA-Z]+(?: [a-zA-Z]+)*$/.test(name);
+}
+
+// ==========================================
 // 2. DISPLAY MESSAGE
-// ==================================================
+// ==========================================
 
 function showMessage(message, type) {
-
     const messageBox = document.getElementById("message");
 
     messageBox.textContent = message;
@@ -78,31 +36,26 @@ function showMessage(message, type) {
     setTimeout(function () {
         messageBox.classList.add("d-none");
     }, 3500);
-
 }
 
-// ==================================================
-// 3. GET SELECTED GENDER RADIO BUTTON
-// ==================================================
+// ==========================================
+// 3. GET SELECTED GENDER
+// ==========================================
 
 function getSelectedGender() {
-
     const selectedGender = document.querySelector(
         'input[name="gender"]:checked'
     );
 
     return selectedGender ? selectedGender.value : "";
-
 }
 
-// ==================================================
+// ==========================================
 // 4. LOAD ALL EMPLOYEES
-// ==================================================
+// ==========================================
 
 async function loadEmployees() {
-
     try {
-
         const response = await fetch(API);
 
         if (!response.ok) {
@@ -110,39 +63,30 @@ async function loadEmployees() {
         }
 
         const employees = await response.json();
-
         displayEmployees(employees);
 
     } catch (error) {
-
         employeeTableBody.innerHTML =
             '<tr><td colspan="7">Error loading employees.</td></tr>';
 
         showMessage(error.message, "danger");
-
     }
-
 }
 
-// ==================================================
+// ==========================================
 // 5. DISPLAY EMPLOYEES
-// ==================================================
+// ==========================================
 
 function displayEmployees(employees) {
-
     employeeTableBody.innerHTML = "";
 
     if (!employees || employees.length === 0) {
-
         employeeTableBody.innerHTML =
             '<tr><td colspan="7">No employees found.</td></tr>';
-
         return;
-
     }
 
     employees.forEach(function (employee) {
-
         const row = document.createElement("tr");
 
         const values = [
@@ -155,11 +99,9 @@ function displayEmployees(employees) {
         ];
 
         values.forEach(function (value) {
-
             const cell = document.createElement("td");
             cell.textContent = value ?? "";
             row.appendChild(cell);
-
         });
 
         const actionCell = document.createElement("td");
@@ -187,17 +129,14 @@ function displayEmployees(employees) {
 
         row.appendChild(actionCell);
         employeeTableBody.appendChild(row);
-
     });
-
 }
 
-// ==================================================
+// ==========================================
 // 6. ADD OR UPDATE EMPLOYEE
-// ==================================================
+// ==========================================
 
 employeeForm.addEventListener("submit", async function (event) {
-
     event.preventDefault();
 
     const empName = empNameInput.value.trim();
@@ -206,17 +145,14 @@ employeeForm.addEventListener("submit", async function (event) {
     const bsalary = document.getElementById("bsalary").value;
     const gender = getSelectedGender();
 
-    // Validate name: letters and single spaces between words.
-    if (!/^[a-zA-Z]+(?: [a-zA-Z]+)*$/.test(empName)) {
-
+    // Validate employee name.
+    if (!isValidEmployeeName(empName)) {
         showMessage(
-            "Employee Name must contain only English letters and spaces.",
+            "Employee Name must contain only English letters and single spaces.",
             "danger"
         );
-
         empNameInput.focus();
         return;
-
     }
 
     if (!doj) {
@@ -224,16 +160,17 @@ employeeForm.addEventListener("submit", async function (event) {
         return;
     }
 
-    if (experience === "" ||
+    if (
+        experience === "" ||
         !Number.isInteger(Number(experience)) ||
-        Number(experience) < 0) {
-
+        Number(experience) < 0
+    ) {
         showMessage("Enter valid experience in whole years.", "danger");
         return;
-
     }
 
-    if (bsalary === "" || Number(bsalary) <= 0) {
+    if (bsalary === "" || !Number.isFinite(Number(bsalary)) ||
+        Number(bsalary) <= 0) {
         showMessage("Enter a valid basic salary.", "danger");
         return;
     }
@@ -243,6 +180,7 @@ employeeForm.addEventListener("submit", async function (event) {
         return;
     }
 
+    // Employee data sent to Spring Boot.
     const employee = {
         empName: empName,
         doj: doj,
@@ -252,11 +190,10 @@ employeeForm.addEventListener("submit", async function (event) {
     };
 
     try {
-
         let response;
 
         if (editingEmployeeId !== null) {
-
+            // UPDATE EMPLOYEE
             response = await fetch(API + "/" + editingEmployeeId, {
                 method: "PUT",
                 headers: {
@@ -264,9 +201,8 @@ employeeForm.addEventListener("submit", async function (event) {
                 },
                 body: JSON.stringify(employee)
             });
-
         } else {
-
+            // ADD EMPLOYEE
             response = await fetch(API, {
                 method: "POST",
                 headers: {
@@ -274,14 +210,11 @@ employeeForm.addEventListener("submit", async function (event) {
                 },
                 body: JSON.stringify(employee)
             });
-
         }
 
         if (!response.ok) {
-
             const errorText = await response.text();
             throw new Error(errorText || "Employee operation failed.");
-
         }
 
         showMessage(
@@ -295,21 +228,16 @@ employeeForm.addEventListener("submit", async function (event) {
         await loadEmployees();
 
     } catch (error) {
-
         showMessage(error.message, "danger");
-
     }
-
 });
 
-// ==================================================
+// ==========================================
 // 7. EDIT EMPLOYEE
-// ==================================================
+// ==========================================
 
 async function editEmployee(empNo) {
-
     try {
-
         const response = await fetch(API + "/" + empNo);
 
         if (!response.ok) {
@@ -326,14 +254,12 @@ async function editEmployee(empNo) {
         document.getElementById("experience").value = employee.experience;
         document.getElementById("bsalary").value = employee.bsalary;
 
-        // Select the matching gender radio button.
-        const genderRadio = document.querySelector(
-            'input[name="gender"][value="' + employee.gender + '"]'
-        );
-
-        if (genderRadio) {
-            genderRadio.checked = true;
-        }
+        // Select the existing gender radio button.
+        document.querySelectorAll('input[name="gender"]').forEach(function (radio) {
+            radio.checked =
+                radio.value.toLowerCase() ===
+                String(employee.gender || "").toLowerCase();
+        });
 
         document.getElementById("formTitle").textContent =
             "Update Employee";
@@ -344,25 +270,20 @@ async function editEmployee(empNo) {
         employeeForm.scrollIntoView({ behavior: "smooth" });
 
     } catch (error) {
-
         showMessage(error.message, "danger");
-
     }
-
 }
 
-// ==================================================
+// ==========================================
 // 8. DELETE EMPLOYEE
-// ==================================================
+// ==========================================
 
 async function deleteEmployee(empNo) {
-
     if (!confirm("Are you sure you want to delete this employee?")) {
         return;
     }
 
     try {
-
         const response = await fetch(API + "/" + empNo, {
             method: "DELETE"
         });
@@ -372,23 +293,18 @@ async function deleteEmployee(empNo) {
         }
 
         showMessage("Employee deleted successfully!", "success");
-
         await loadEmployees();
 
     } catch (error) {
-
         showMessage(error.message, "danger");
-
     }
-
 }
 
-// ==================================================
+// ==========================================
 // 9. SEARCH BY NAME PREFIX
-// ==================================================
+// ==========================================
 
 document.getElementById("prefixBtn").addEventListener("click", async function () {
-
     const letter = document.getElementById("prefixLetter").value.trim();
 
     if (!/^[a-zA-Z]$/.test(letter)) {
@@ -397,7 +313,6 @@ document.getElementById("prefixBtn").addEventListener("click", async function ()
     }
 
     try {
-
         const response = await fetch(
             API + "/reports/prefix?letter=" + encodeURIComponent(letter)
         );
@@ -409,31 +324,27 @@ document.getElementById("prefixBtn").addEventListener("click", async function ()
         displayEmployees(await response.json());
 
     } catch (error) {
-
         showMessage(error.message, "danger");
-
     }
-
 });
 
-// ==================================================
+// ==========================================
 // 10. SEARCH BY MINIMUM EXPERIENCE
-// ==================================================
+// ==========================================
 
 document.getElementById("experienceBtn").addEventListener("click", async function () {
-
     const years = document.getElementById("minExperience").value;
 
-    if (years === "" ||
+    if (
+        years === "" ||
         !Number.isInteger(Number(years)) ||
-        Number(years) < 0) {
-
+        Number(years) < 0
+    ) {
         showMessage("Enter valid minimum experience.", "danger");
         return;
     }
 
     try {
-
         const response = await fetch(
             API + "/reports/experience?years=" + encodeURIComponent(years)
         );
@@ -445,28 +356,24 @@ document.getElementById("experienceBtn").addEventListener("click", async functio
         displayEmployees(await response.json());
 
     } catch (error) {
-
         showMessage(error.message, "danger");
-
     }
-
 });
 
-// ==================================================
+// ==========================================
 // 11. SEARCH BY MINIMUM SALARY
-// ==================================================
+// ==========================================
 
 document.getElementById("salaryBtn").addEventListener("click", async function () {
-
     const minSalary = document.getElementById("minSalary").value;
 
-    if (minSalary === "" || Number(minSalary) <= 0) {
+    if (minSalary === "" || !Number.isFinite(Number(minSalary)) ||
+        Number(minSalary) <= 0) {
         showMessage("Enter a valid minimum salary.", "danger");
         return;
     }
 
     try {
-
         const response = await fetch(
             API + "/reports/salary?minSalary=" + encodeURIComponent(minSalary)
         );
@@ -478,28 +385,24 @@ document.getElementById("salaryBtn").addEventListener("click", async function ()
         displayEmployees(await response.json());
 
     } catch (error) {
-
         showMessage(error.message, "danger");
-
     }
-
 });
 
-// ==================================================
+// ==========================================
 // 12. SHOW ALL EMPLOYEES
-// ==================================================
+// ==========================================
 
 document.getElementById("showAllBtn").addEventListener(
     "click",
     loadEmployees
 );
 
-// ==================================================
+// ==========================================
 // 13. CLEAR FORM
-// ==================================================
+// ==========================================
 
 function clearForm() {
-
     employeeForm.reset();
 
     editingEmployeeId = null;
@@ -511,7 +414,6 @@ function clearForm() {
 
     document.getElementById("submitBtn").textContent =
         "Add Employee";
-
 }
 
 document.getElementById("resetBtn").addEventListener(
@@ -519,8 +421,8 @@ document.getElementById("resetBtn").addEventListener(
     clearForm
 );
 
-// ==================================================
+// ==========================================
 // 14. INITIAL LOAD
-// ==================================================
+// ==========================================
 
 loadEmployees();

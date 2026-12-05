@@ -8,10 +8,8 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
-
     <link rel="stylesheet" href="/css/style.css">
 </head>
-
 <body>
 
 <nav class="navbar navbar-dark bg-primary">
@@ -33,36 +31,29 @@
         </div>
 
         <div class="card-body">
-
             <form id="employeeForm">
-
                 <input type="hidden" id="empNo">
 
                 <div class="row">
 
                     <div class="col-md-6 mb-3">
-                        <label for="empName" class="form-label">
-                            Employee Name
-                        </label>
-
+                        <label for="empName" class="form-label">Employee Name</label>
                         <input type="text"
                                class="form-control"
                                id="empName"
                                maxlength="60"
                                placeholder="Enter Employee Name"
                                autocomplete="off"
+                               pattern="[A-Za-z]+( [A-Za-z]+)*"
+                               title="Only English letters and single spaces are allowed"
                                required>
-
                         <small class="text-muted">
                             Only English letters and spaces are allowed.
                         </small>
                     </div>
 
                     <div class="col-md-6 mb-3">
-                        <label for="doj" class="form-label">
-                            Date of Joining
-                        </label>
-
+                        <label for="doj" class="form-label">Date of Joining</label>
                         <input type="date"
                                class="form-control"
                                id="doj"
@@ -70,10 +61,7 @@
                     </div>
 
                     <div class="col-md-6 mb-3">
-                        <label for="experience" class="form-label">
-                            Experience (Years)
-                        </label>
-
+                        <label for="experience" class="form-label">Experience (Years)</label>
                         <input type="number"
                                class="form-control"
                                id="experience"
@@ -84,10 +72,7 @@
                     </div>
 
                     <div class="col-md-6 mb-3">
-                        <label for="bsalary" class="form-label">
-                            Basic Salary
-                        </label>
-
+                        <label for="bsalary" class="form-label">Basic Salary</label>
                         <input type="number"
                                class="form-control"
                                id="bsalary"
@@ -99,9 +84,7 @@
 
                     <!-- GENDER RADIO BUTTONS -->
                     <div class="col-md-6 mb-3">
-                        <label class="form-label d-block">
-                            Gender
-                        </label>
+                        <label class="form-label d-block">Gender</label>
 
                         <div class="form-check form-check-inline">
                             <input class="form-check-input"
@@ -110,10 +93,7 @@
                                    id="male"
                                    value="Male"
                                    required>
-
-                            <label class="form-check-label" for="male">
-                                Male
-                            </label>
+                            <label class="form-check-label" for="male">Male</label>
                         </div>
 
                         <div class="form-check form-check-inline">
@@ -122,10 +102,7 @@
                                    name="gender"
                                    id="female"
                                    value="Female">
-
-                            <label class="form-check-label" for="female">
-                                Female
-                            </label>
+                            <label class="form-check-label" for="female">Female</label>
                         </div>
 
                         <div class="form-check form-check-inline">
@@ -134,10 +111,7 @@
                                    name="gender"
                                    id="other"
                                    value="Other">
-
-                            <label class="form-check-label" for="other">
-                                Other
-                            </label>
+                            <label class="form-check-label" for="other">Other</label>
                         </div>
                     </div>
 
@@ -150,7 +124,6 @@
                 <button type="button" class="btn btn-secondary" id="resetBtn">
                     Clear
                 </button>
-
             </form>
         </div>
     </div>
@@ -168,16 +141,15 @@
                     <label for="prefixLetter" class="form-label">
                         Search by Name Prefix
                     </label>
-
                     <div class="input-group">
                         <input type="text"
                                id="prefixLetter"
                                class="form-control"
                                maxlength="1"
                                placeholder="Enter first letter">
-
-                        <button type="button" class="btn btn-primary"
-                                id="prefixBtn">Search</button>
+                        <button type="button" class="btn btn-primary" id="prefixBtn">
+                            Search
+                        </button>
                     </div>
                 </div>
 
@@ -185,24 +157,21 @@
                     <label for="minExperience" class="form-label">
                         Minimum Experience
                     </label>
-
                     <div class="input-group">
                         <input type="number"
                                id="minExperience"
                                class="form-control"
                                min="0"
+                               step="1"
                                placeholder="Enter years">
-
-                        <button type="button" class="btn btn-primary"
-                                id="experienceBtn">Search</button>
+                        <button type="button" class="btn btn-primary" id="experienceBtn">
+                            Search
+                        </button>
                     </div>
                 </div>
 
                 <div class="col-md-4 mb-3">
-                    <label for="minSalary" class="form-label">
-                        Minimum Salary
-                    </label>
-
+                    <label for="minSalary" class="form-label">Minimum Salary</label>
                     <div class="input-group">
                         <input type="number"
                                id="minSalary"
@@ -210,9 +179,9 @@
                                min="0.01"
                                step="0.01"
                                placeholder="Enter salary">
-
-                        <button type="button" class="btn btn-primary"
-                                id="salaryBtn">Search</button>
+                        <button type="button" class="btn btn-primary" id="salaryBtn">
+                            Search
+                        </button>
                     </div>
                 </div>
 
@@ -232,10 +201,7 @@
 
         <div class="card-body">
             <div class="table-responsive">
-
-                <table class="table table-bordered table-striped
-                              table-hover text-center">
-
+                <table class="table table-bordered table-striped table-hover text-center">
                     <thead class="table-dark">
                         <tr>
                             <th>Employee ID</th>
@@ -253,7 +219,6 @@
                             <td colspan="7">Loading employees...</td>
                         </tr>
                     </tbody>
-
                 </table>
             </div>
         </div>
@@ -261,7 +226,7 @@
 
 </div>
 
-<script src="/js/app.js"></script>
+<script src="/js/app.js?v=2"></script>
 
 </body>
 </html>
