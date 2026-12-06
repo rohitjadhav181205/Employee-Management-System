@@ -6,8 +6,6 @@ It provides an easy-to-use interface to manage employee information. Users can a
 
 **Live Project:** [Employee Management System](https://employee-management-system-production-2f83f6c2.up.railway.app/)
 
-**GitHub Repository:** [Employee-Management-System](https://github.com/rohitjadhav181205/Employee-Management-System)
-
 ---
 
 ## Features
