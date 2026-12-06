@@ -205,24 +205,14 @@ EmployeeManagementSystem/
 
 ## Application Screenshots
 
-### 1. Add Employee
-
-The Add Employee section allows users to enter employee details and create a new employee record.
-
+### Add Employee
 ![Add Employee](https://raw.githubusercontent.com/rohitjadhav181205/Employee-Management-System/main/screenshorts/ui/add.png)
 
-### 2. Edit Employee
-
-The Edit Employee functionality allows users to modify existing employee information.
-
+### Edit Employee
 ![Edit Employee](https://raw.githubusercontent.com/rohitjadhav181205/Employee-Management-System/main/screenshorts/ui/edit.png)
 
-### 3. Delete Employee
-
-The Delete Employee functionality allows users to remove employee records from the system.
-
+### Delete Employee
 ![Delete Employee](https://raw.githubusercontent.com/rohitjadhav181205/Employee-Management-System/main/screenshorts/ui/delete.png)
-
 ---
 
 ## REST API Endpoints
