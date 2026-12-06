@@ -242,6 +242,34 @@ https://employee-management-system-production-2f83f6c2.up.railway.app/api/v1/emp
 
 ---
 
+## API Endpoint Screenshots
+
+The following screenshots demonstrate the REST API operations performed using the deployed Employee Management System.
+
+### Endpoint 1 – Add Employee
+![Endpoint 1](./Endpoint1.png)
+
+### Endpoint 2 – Get All Employees
+![Endpoint 2](./Endpoint2.png)
+
+### Endpoint 3 – Get Employee by ID
+![Endpoint 3](./Endpoint3.png)
+
+### Endpoint 4 – Update Employee
+![Endpoint 4](./Endpoint4.png)
+
+### Endpoint 5 – Delete Employee
+![Endpoint 5](./Endpoint5.png)
+
+### Endpoint 6 – Search Employees
+![Endpoint 6](./endpoint6.png)
+
+### Endpoint 7 – Search by Experience
+![Endpoint 7](./Endpoint7.png)
+
+### Endpoint 8 – Search by Minimum Salary
+![Endpoint 8](./Endpoint8.png)
+
 ## Database Configuration
 
 The application uses MySQL as its relational database.
