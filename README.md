@@ -1,648 +1,431 @@
-\# Employee Management System REST API
+# Employee Management System REST API
 
+The **Employee Management System** is a web-based application developed using Java, Spring Boot, MySQL, HTML5, CSS3, Bootstrap 5, and JavaScript.
 
+It provides an easy-to-use interface to manage employee information. Users can add, view, update, delete, and search employee records. The application also provides REST API endpoints to generate employee reports based on name prefix, experience, and minimum salary.
 
-\*\*Live Project:\*\* https://employee-management-system-production-816e8048.up.railway.app
+**Live Project:** [Employee Management System](https://employee-management-system-production-2f83f6c2.up.railway.app/)
 
+**GitHub Repository:** [Employee-Management-System](https://github.com/rohitjadhav181205/Employee-Management-System)
 
+---
 
-A web-based Employee Management System developed using Spring Boot, MySQL, HTML, CSS, Bootstrap, and JavaScript. The application allows users to add, view, update, delete, and search employee records through a simple and user-friendly interface. It provides REST API endpoints for managing employee information and generating employee reports based on different criteria.
+## Features
 
+### Employee Management
 
+- Add new employee records.
+- Automatically generate employee numbers.
+- View all employee records.
+- Search employees using employee ID.
+- Update existing employee details.
+- Delete employee records.
+- Store employee name and date of joining.
+- Manually enter employee experience.
+- Store employee gender and basic salary.
 
-\## Features
+### Employee Reports and Search
 
+- Search employees by name prefix.
+- Search employees based on minimum experience.
+- Search employees based on minimum salary.
+- Retrieve employee details using employee ID.
+- Display employee records in a structured table.
 
+### Validation and Error Handling
 
-\- Add new employee records.
+- Employee name validation (letters and spaces only).
+- Validate employee details before saving.
+- Validate date of joining.
+- Validate salary and experience inputs.
+- Display success and error notifications.
+- Handle invalid requests and application exceptions.
 
-\- Automatically generate employee numbers.
+### User Interface
 
-\- View all employee records.
+- Responsive and user-friendly interface.
+- Bootstrap-based design.
+- Employee registration form.
+- Employee records table.
+- Edit and delete operations.
+- Search and report functionalities.
+- Mobile-friendly layout.
 
-\- Search employees using employee ID.
+---
 
-\- Update existing employee details.
+## Technologies Used
 
-\- Delete employee records.
+### Frontend
 
-\- Store employee name and date of joining.
+- HTML5
+- CSS3
+- Bootstrap 5
+- JavaScript
+- Fetch API
 
-\- Manually enter employee experience.
+### Backend
 
-\- Store employee gender and basic salary.
+- Java
+- Spring Boot 3.5.16
+- Spring Web
+- Spring Data JPA
+- Hibernate ORM
+- RESTful APIs
+- Jakarta Validation
 
-\- Search employees by name prefix.
+### Database
 
-\- Search employees based on minimum experience.
+- MySQL
+- MySQL Workbench
 
-\- Search employees based on minimum salary.
+### Development and Deployment Tools
 
-\- Validate employee details before saving.
+- Spring Tools Suite (STS) / Eclipse
+- Maven
+- Postman
+- Git and GitHub
+- Railway
 
-\- Display success and error messages through pop-up notifications.
+---
 
-\- Responsive and user-friendly interface.
+## Project Architecture
 
-\- Maintain employee records in a MySQL database.
+The Employee Management System follows a layered architecture using Spring Boot. Each layer performs a specific responsibility, making the application easier to maintain and understand.
 
-
-
-\## Technologies Used
-
-
-
-\*\*Frontend\*\*
-
-\- HTML5
-
-\- CSS3
-
-\- Bootstrap 5
-
-\- JavaScript
-
-\- Fetch API
-
-
-
-\*\*Backend\*\*
-
-\- Java
-
-\- Spring Boot 3.5.16
-
-\- Spring Data JPA
-
-\- Hibernate
-
-\- REST API
-
-\- Jakarta Validation
-
-
-
-\*\*Database\*\*
-
-\- MySQL
-
-
-
-\*\*Tools\*\*
-
-\- Spring Tools Suite (STS) / Eclipse
-
-\- MySQL Workbench
-
-\- Postman
-
-\- Git and GitHub
-
-\- Railway (Deployment)
-
-
-
-\## Project Architecture
-
-
-
-The Employee Management System follows a layered architecture using Spring Boot. The application is organized into different packages, with each package responsible for a specific task. This structure improves code organization, maintainability, and separation of concerns.
-
-
-
-\### Project Structure
-
-
+### Project Structure
 
 ```text
-
 EmployeeManagementSystem/
-
 │
-
-├── src/
-
-│   └── main/
-
-│       ├── java/
-
-│       │   └── com/example/employee/
-
-│       │       │
-
-│       │       ├── controller/
-
-│       │       │   └── EmployeeController.java
-
-│       │       │
-
-│       │       ├── service/
-
-│       │       │   └── EmployeeService.java
-
-│       │       │
-
-│       │       ├── repository/
-
-│       │       │   └── EmployeeRepository.java
-
-│       │       │
-
-│       │       ├── entity/
-
-│       │       │   └── Employee.java
-
-│       │       │
-
-│       │       ├── exception/
-
-│       │       │   └── GlobalExceptionHandler.java
-
-│       │       │
-
-│       │       └── EmployeeManagementSystemApplication.java
-
-│       │
-
-│       └── resources/
-
-│           ├── static/
-
-│           │   ├── css/
-
-│           │   │   └── style.css
-
-│           │   ├── js/
-
-│           │   │   └── app.js
-
-│           │   └── index.html
-
-│           │
-
-│           └── application.properties
-
-│
-
 ├── database/
-
-│   └── employee\_management\_db.sql
-
+│   └── employee_management_db.sql
 │
-
 ├── docs/
-
 │
-
+├── screenshorts/
+│   └── ui/
+│       ├── add.png
+│       ├── edit.png
+│       └── delete.png
+│
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/example/employee/
+│       │       ├── controller/
+│       │       │   └── EmployeeController.java
+│       │       │
+│       │       ├── service/
+│       │       │   └── EmployeeService.java
+│       │       │
+│       │       ├── repository/
+│       │       │   └── EmployeeRepository.java
+│       │       │
+│       │       ├── entity/
+│       │       │   └── Employee.java
+│       │       │
+│       │       ├── exception/
+│       │       │   └── GlobalExceptionHandler.java
+│       │       │
+│       │       └── EmployeeManagementSystemApplication.java
+│       │
+│       └── resources/
+│           ├── static/
+│           │   ├── css/
+│           │   │   └── style.css
+│           │   │
+│           │   ├── js/
+│           │   │   └── app.js
+│           │   │
+│           │   └── index.html
+│           │
+│           └── application.properties
+│
 ├── pom.xml
-
 └── README.md
-
 ```
 
+### Description of Project Components
 
+**1. Controller Layer**
 
-\### Description of Project Components
+- Handles incoming HTTP requests.
+- Defines REST API endpoints.
+- Communicates with the Service Layer.
+- Returns appropriate HTTP responses.
 
+**2. Service Layer**
 
+- Contains the business logic.
+- Performs employee management operations.
+- Handles adding, updating, deleting, and retrieving employees.
+- Implements employee report operations.
 
-\*\*1. Controller Layer\*\*
+**3. Repository Layer**
 
-\- Handles incoming HTTP requests.
+- Handles database communication.
+- Uses Spring Data JPA.
+- Performs employee database operations and search queries.
 
-\- Defines REST API endpoints for employee operations.
+**4. Entity Layer**
 
-\- Communicates with the Service Layer.
+- Contains the Employee entity class.
+- Represents employee records in the MySQL database.
+- Stores employee number, name, date of joining, experience, gender, and basic salary.
 
-\- Returns appropriate HTTP responses.
+**5. Exception Layer**
 
+- Handles application exceptions.
+- Provides meaningful error responses.
+- Handles validation and invalid request errors.
 
+**6. Frontend Static Resources**
 
-\*\*2. Service Layer\*\*
+- `index.html` defines the webpage structure.
+- `style.css` manages the webpage appearance.
+- `app.js` handles frontend interactions and API communication.
 
-\- Contains the business logic of the application.
+**7. Main Application Class**
 
-\- Performs employee management operations.
+- `EmployeeManagementSystemApplication.java` is the entry point.
+- Starts the application using Spring Boot.
 
-\- Handles adding, updating, deleting, and retrieving employees.
+---
 
-\- Implements employee report operations.
+## Working Flow
 
+1. The user enters employee details through the frontend.
+2. JavaScript collects the information.
+3. The Fetch API sends an HTTP request to the Spring Boot REST API.
+4. The Controller Layer receives the request.
+5. The Service Layer processes the business logic and validation.
+6. The Repository Layer communicates with the MySQL database.
+7. The backend returns a JSON response.
+8. JavaScript updates the employee table and displays notifications.
 
+---
 
-\*\*3. Repository Layer\*\*
+## Application Screenshots
 
-\- Handles communication with the MySQL database.
+### 1. Add Employee
 
-\- Uses Spring Data JPA to perform database operations.
+The Add Employee section allows users to enter employee details and create a new employee record.
 
-\- Provides methods to search employee records.
+![Add Employee](https://raw.githubusercontent.com/rohitjadhav181205/Employee-Management-System/main/screenshorts/ui/add.png)
 
+### 2. Edit Employee
 
+The Edit Employee functionality allows users to modify existing employee information.
 
-\*\*4. Entity Layer\*\*
+![Edit Employee](https://raw.githubusercontent.com/rohitjadhav181205/Employee-Management-System/main/screenshorts/ui/edit.png)
 
-\- Contains the `Employee` entity class.
+### 3. Delete Employee
 
-\- Represents employee records in the MySQL database.
+The Delete Employee functionality allows users to remove employee records from the system.
 
-\- Includes employee number, name, date of joining, experience, gender, and basic salary.
+![Delete Employee](https://raw.githubusercontent.com/rohitjadhav181205/Employee-Management-System/main/screenshorts/ui/delete.png)
 
+---
 
+## REST API Endpoints
 
-\*\*5. Exception Layer\*\*
-
-\- Handles application exceptions.
-
-\- Provides meaningful error responses.
-
-\- Handles validation and invalid request errors.
-
-
-
-\*\*6. Frontend Static Resources\*\*
-
-\- `index.html` defines the webpage structure.
-
-\- `style.css` manages the webpage appearance and layout.
-
-\- `app.js` handles frontend interactions and API communication.
-
-
-
-\*\*7. Application Properties\*\*
-
-\- Contains application configuration.
-
-\- Defines database connection settings.
-
-\- Configures the server port and Hibernate settings.
-
-\- Uses environment variables for deployment database credentials.
-
-
-
-\*\*8. Main Application Class\*\*
-
-\- `EmployeeManagementSystemApplication.java` is the entry point of the Spring Boot application.
-
-\- Starts the application using Spring Boot.
-
-
-
-\### Working Flow
-
-
-
-1\. The user enters employee details through the frontend.
-
-2\. JavaScript collects the details and sends an HTTP request to the Spring Boot REST API using Fetch API.
-
-3\. The Controller Layer receives the request.
-
-4\. The Service Layer performs business logic and validation.
-
-5\. The Repository Layer communicates with the MySQL database using Spring Data JPA.
-
-6\. The backend sends a JSON response to the frontend.
-
-7\. JavaScript processes the response and displays the result using the employee table and notification pop-ups.
-
-
-
-\## REST API Endpoints
-
-
-
-\*\*Base URL:\*\*
-
-
+**Base URL (Local):**
 
 ```text
-
-https://employee-management-system-production-816e8048.up.railway.app/api/v1/employees
-
+http://localhost:8081/api/v1/employees
 ```
 
+**Base URL (Deployed):**
 
+```text
+https://employee-management-system-production-2f83f6c2.up.railway.app/api/v1/employees
+```
 
 | Operation | HTTP Method | Endpoint |
-
 |---|---|---|
-
 | Add Employee | POST | `/` |
-
 | Get All Employees | GET | `/` |
-
 | Get Employee by ID | GET | `/{empNo}` |
-
 | Update Employee | PUT | `/{empNo}` |
-
 | Delete Employee | DELETE | `/{empNo}` |
-
 | Search by Name Prefix | GET | `/reports/prefix?letter={letter}` |
-
 | Search by Experience | GET | `/reports/experience?years={years}` |
-
 | Search by Minimum Salary | GET | `/reports/salary?minSalary={minSalary}` |
 
+---
 
-
-\## Database Configuration
-
-
+## Database Configuration
 
 The application uses MySQL as its relational database.
 
+**Database Name:**
 
-
-\*\*Database Name:\*\*
-
-
-
-```sql
-
-employee\_management\_db
-
+```text
+employee_management_db
 ```
 
+### 1. Create the Database
 
+Open MySQL Workbench and execute:
 
-To configure the database locally:
+```sql
+CREATE DATABASE employee_management_db;
+```
 
+### 2. Configure Database Credentials
 
+Open:
 
-1\. Install MySQL Server.
+```text
+src/main/resources/application.properties
+```
 
-2\. Create a database named `employee\_management\_db`.
+Configure the database connection using environment variables:
 
-3\. Configure the database connection in `application.properties`.
+```properties
+spring.application.name=EmployeeManagementSystem
 
-4\. Provide your local database username and password using environment variables.
+spring.datasource.url=${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/employee_management_db}
+spring.datasource.username=${SPRING_DATASOURCE_USERNAME:root}
+spring.datasource.password=${SPRING_DATASOURCE_PASSWORD}
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 
-5\. Run the Spring Boot application.
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
 
+server.port=${PORT:8081}
+```
 
+### 3. Configure Local Environment Variables in STS
 
-For deployment, the application uses Railway MySQL. Database connection details are configured using Railway environment variables.
+In Spring Tools Suite:
 
+1. Open **Run → Run Configurations**.
+2. Select your Spring Boot application.
+3. Open the **Environment** tab.
+4. Add the following variables:
 
+| Variable | Value |
+|---|---|
+| `SPRING_DATASOURCE_URL` | `jdbc:mysql://localhost:3306/employee_management_db` |
+| `SPRING_DATASOURCE_USERNAME` | `root` |
+| `SPRING_DATASOURCE_PASSWORD` | Your local MySQL password |
 
-\*\*Note:\*\* Do not commit actual database passwords or other sensitive credentials to GitHub.
+5. Click Apply and Run.
 
+**Security Note:** Never upload actual database passwords or sensitive credentials to GitHub.
 
+### 4. Railway Deployment Configuration
 
-\## How to Run the Project Locally
+The application is deployed on Railway using a separate MySQL service.
 
+Configure the following environment variables in the Employee Management System Railway service:
 
+- `SPRING_DATASOURCE_URL`
+- `SPRING_DATASOURCE_USERNAME`
+- `SPRING_DATASOURCE_PASSWORD`
 
-\### Prerequisites
+Railway environment variables provide the database connection details during deployment.
 
+---
 
+## How to Run the Project
 
-\- Java JDK 17 or later
+### Prerequisites
 
-\- Maven
+- Java 17 or above
+- MySQL Server 8 or compatible
+- Spring Tools Suite (STS)
+- Maven
+- MySQL Workbench
 
-\- MySQL Server
+### Installation Steps
 
-\- Eclipse IDE / Spring Tools Suite
-
-\- Git
-
-
-
-\### Steps
-
-
-
-\*\*1. Clone the repository\*\*
-
-
+**1. Clone the GitHub repository**
 
 ```bash
-
 git clone https://github.com/rohitjadhav181205/Employee-Management-System.git
-
 ```
 
+**2. Open the project**
 
+Import the project into Spring Tools Suite as an existing Maven project.
 
-\*\*2. Open the project\*\*
+**3. Create the database**
 
-
-
-Open the cloned project in Eclipse or Spring Tools Suite.
-
-
-
-\*\*3. Create the MySQL database\*\*
-
-
+Open MySQL Workbench and execute:
 
 ```sql
-
-CREATE DATABASE employee\_management\_db;
-
+CREATE DATABASE employee_management_db;
 ```
 
+**4. Configure database environment variables**
 
+Add your local MySQL URL, username, and password in the Spring Boot Run Configuration Environment tab.
 
-\*\*4. Configure database connection\*\*
-
-
-
-Update `application.properties` with your local database configuration. Keep database credentials private.
-
-
-
-\*\*5. Update Maven dependencies\*\*
-
-
+**5. Update Maven dependencies**
 
 Right-click the project and select:
 
-
-
-`Maven → Update Project`
-
-
-
-\*\*6. Run the main Spring Boot application\*\*
-
-
-
 ```text
-
-EmployeeManagementSystemApplication.java
-
+Maven → Update Project
 ```
 
+**6. Run the application**
 
-
-\*\*7. Open the application in your browser\*\*
-
-
+Right-click the main application class:
 
 ```text
-
-http://localhost:8081
-
+Run As → Spring Boot App
 ```
 
+**7. Open the application**
 
+Visit the following URL in your browser:
 
-\## Screenshots
+```text
+http://localhost:8081/
+```
 
+---
 
+## Deployment
 
-Add your actual application screenshots in the following folders.
+The application is deployed using **Railway**.
 
+- Source Code: GitHub
+- Application Hosting: Railway
+- Database: Railway MySQL
+- Deployment Method: GitHub integration
 
+**Live Application:**
 
-\### Application UI
+[Employee Management System – Railway](https://employee-management-system-production-2f83f6c2.up.railway.app/)
 
+---
 
+## Future Enhancements
 
-\*\*1. Add Employee\*\*
+- Employee authentication and authorization.
+- Role-based access control.
+- Employee profile management.
+- Advanced reporting and analytics.
+- Export employee reports to PDF and Excel.
+- Improved dashboard and statistics.
 
+---
 
+## Author
 
-!\[Add Employee](screenshots/ui/add.png)
+**Rohit Jadhav**
 
+**Project:** Employee Management System REST API
 
+**GitHub:** [rohitjadhav181205](https://github.com/rohitjadhav181205)
 
-\*\*2. Delete Employees\*\*
+---
 
+## License
 
-
-!\[Delete Employees](screenshots/ui/delete.png)
-
-
-
-\*\*3. Edit Employees\*\*
-
-
-
-!\[Edit Employees](screenshots/ui/edit.png)
-
-
-
-\### Postman API Testing
-
-
-
-\*\*1. Get All Employees\*\*
-
-
-
-!\[Get All Employees](screenshots/postman/get-all-employees.png)
-
-
-
-\*\*2. Get Employee by ID\*\*
-
-
-
-!\[Get Employee by ID](screenshots/postman/get-employee-by-id.png)
-
-
-
-\*\*3. Add Employee (POST)\*\*
-
-
-
-!\[Add Employee](screenshots/postman/post-employee.png)
-
-
-
-\*\*4. Update Employee (PUT)\*\*
-
-
-
-!\[Update Employee](screenshots/postman/put-update-employee.png)
-
-
-
-\*\*5. Delete Employee\*\*
-
-
-
-!\[Delete Employee](screenshots/postman/delete-employee.png)
-
-
-
-\*\*6. Search by Name Prefix\*\*
-
-
-
-!\[Search by Name Prefix](screenshots/postman/search-by-prefix.png)
-
-
-
-\*\*7. Search by Experience\*\*
-
-
-
-!\[Search by Experience](screenshots/postman/search-by-experience.png)
-
-
-
-\*\*8. Search by Minimum Salary\*\*
-
-
-
-!\[Search by Minimum Salary](screenshots/postman/search-by-salary.png)
-
-
-
-\## Deployment
-
-
-
-The application is deployed using \*\*Railway\*\*.
-
-
-
-\- \*\*Live Application:\*\* https://employee-management-system-production-816e8048.up.railway.app
-
-\- \*\*Backend:\*\* Spring Boot
-
-\- \*\*Database:\*\* Railway MySQL
-
-\- \*\*Source Code:\*\* https://github.com/rohitjadhav181205/Employee-Management-System
-
-\- \*\*Deployment Platform:\*\* Railway
-
-
-
-The application is connected to GitHub for deployment. When updated code is pushed to the configured GitHub branch, Railway can automatically build and deploy the latest version.
-
-
-
-\## GitHub Repository
-
-
-
-https://github.com/rohitjadhav18122005/Employee-Management-System
-
-
-
-\## Author
-
-
-
-\*\*Rohit Jadhav\*\*
-
-
-
-\- GitHub: https://github.com/rohitjadhav181205
-
-
-
-\---
-
-
-
-\*This project was developed as an academic mini project to demonstrate full-stack web development, REST API development, database integration, employee record management, and CRUD operations using Spring Boot and MySQL.\*
-
+This project is developed for academic and learning purposes.
